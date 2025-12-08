@@ -11,7 +11,6 @@ if(isset($_POST['add'])){
     $room = (int)$_POST['room_id'];
     $timeslot = (int)$_POST['timeslot_id'];
 
-    // Conflict checks
     $s1 = mysqli_query($conn,"SELECT id FROM schedule WHERE teacher_id=$teacher AND timeslot_id=$timeslot LIMIT 1");
     $s2 = mysqli_query($conn,"SELECT id FROM schedule WHERE room_id=$room AND timeslot_id=$timeslot LIMIT 1");
     $s3 = mysqli_query($conn,"SELECT id FROM schedule WHERE section_id=$section AND timeslot_id=$timeslot LIMIT 1");

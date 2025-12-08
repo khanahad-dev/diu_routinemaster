@@ -48,7 +48,7 @@ echo "
 </table>
 
 <?php
-// Delete
+
 if(isset($_GET['del'])){
     $id = (int)$_GET['del'];
     mysqli_query($conn,"DELETE FROM courses WHERE id=$id");
@@ -56,7 +56,6 @@ if(isset($_GET['del'])){
     exit;
 }
 
-// Edit view
 if(isset($_GET['edit'])){
     $id = (int)$_GET['edit'];
     $res = mysqli_query($conn,"SELECT * FROM courses WHERE id=$id");
